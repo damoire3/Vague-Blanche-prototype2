@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Vague Blanche — Tori, Bénin</title>
+<meta name="description" content="La Vague Blanche — un rassemblement à Tori, Bénin, qui célèbre la vie, l'amour et l'unité. Blanc sur blanc. Une seule vague, portée par tous.">
+
+<!-- Photographies : Unsplash (licence Unsplash — usage commercial libre, aucune attribution requise). -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* Palette — uniquement blanc, blanc belge (ivoire chaud) et nuances de gris */
+  :root{
+    --nacre:#F7F6F2;
+    --nacre-2:#EDEAE2;
+    --pur:#FFFFFF;
+    --encre:#242219;
+    --encre-2:#302D24;
+    --or:#9A968A;
+    --or-clair:#C9C6BC;
+    --corail:#6F6C62;
+    --brume:#78756B;
+    --brume-2:#A9A69C;
+    --ligne:rgba(36,34,25,0.12);
+    --ligne-sombre:rgba(247,246,242,0.14);
+
+    --serif: "Fraunces", "Iowan Old Style", serif;
+    --sans: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+
+    --container: 1240px;
+    --edge: clamp(20px, 5vw, 64px);
+    --ease: cubic-bezier(.16,.84,.44,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{ background:var(--nacre); color:var(--encre); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; background:none; border:none; }
+  ::selection{ background:var(--encre); color:var(--pur); }
+  .container{ max-width:var(--container); margin:0 auto; padding-inline:var(--edge); }
+
+  /* ============ CURSOR ============ */
+  .cursor-dot{ position:fixed; top:0; left:0; width:10px; height:10px; border-radius:50%; background:var(--encre); pointer-events:none; z-index:9999; mix-blend-mode:difference; transform:translate(-50%,-50%); transition:width .25s var(--ease), height .25s var(--ease); opacity:0; }
+  .cursor-ring{ position:fixed; top:0; left:0; width:34px; height:34px; border-radius:50%; border:1px solid rgba(36,34,25,.5); pointer-events:none; z-index:9999; mix-blend-mode:difference; transform:translate(-50%,-50%); transition:transform .12s linear, width .25s var(--ease), height .25s var(--ease); opacity:0; display:flex; align-items:center; justify-content:center; }
+  .cursor-ring span{ font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--pur); opacity:0; transition:opacity .25s; white-space:nowrap; }
+  @media (hover:hover) and (pointer:fine){ .cursor-dot, .cursor-ring{ opacity:1; } }
+  .cursor-dot.grow{ width:6px; height:6px; }
+  .cursor-ring.grow{ width:78px; height:78px; }
+  .cursor-ring.grow span{ opacity:1; }
+
+  /* ============ PRELOADER ============ */
+  #preloader{ position:fixed; inset:0; background:var(--nacre); z-index:10000; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px; transition:opacity .8s var(--ease), visibility .8s var(--ease); }
+  #preloader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .pre-word{ font-family:var(--serif); font-style:italic; font-size:clamp(28px,5vw,44px); color:var(--encre); overflow:hidden; white-space:nowrap; }
+  .pre-word span{ display:inline-block; opacity:0; transform:translateY(100%); animation:riseIn .9s var(--ease) forwards; }
+  .pre-word span:nth-child(1){ animation-delay:.15s; }
+  .pre-word span:nth-child(2){ animation-delay:.28s; }
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+  .pre-bar{ width:160px; height:1px; background:var(--ligne); position:relative; overflow:hidden; }
+  .pre-bar::after{ content:""; position:absolute; left:0; top:0; bottom:0; width:0%; background:linear-gradient(90deg,var(--brume),var(--encre)); animation:loadBar 1.5s var(--ease) forwards .3s; }
+  @keyframes loadBar{ to{ width:100%; } }
+
+  /* ============ NAV ============ */
+  header{ position:fixed; top:0; left:0; right:0; z-index:900; padding:22px var(--edge); display:flex; align-items:center; justify-content:space-between; transition:background .5s var(--ease), padding .4s var(--ease), box-shadow .5s var(--ease); border-bottom:1px solid transparent; }
+  header.scrolled{ background:rgba(247,246,242,0.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:14px var(--edge); border-color:var(--ligne); box-shadow:0 8px 24px rgba(36,34,25,.06); }
+  .logo{ font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--encre); display:flex; align-items:center; gap:8px; }
+  .logo .dot{ width:6px; height:6px; border-radius:50%; background:var(--encre); display:inline-block; }
+  nav.main-nav{ display:flex; align-items:center; gap:36px; }
+  .nav-links{ display:flex; gap:32px; }
+  .nav-links a{ font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--brume); position:relative; padding-bottom:3px; }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--encre); transition:width .35s var(--ease); }
+  .nav-links a:hover{ color:var(--encre); }
+  .nav-links a:hover::after{ width:100%; }
+  .btn{ font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:12px 22px; border-radius:999px; border:1px solid var(--encre); color:var(--encre); position:relative; overflow:hidden; white-space:nowrap; }
+  .btn span{ position:relative; z-index:2; }
+  .btn::before{ content:""; position:absolute; inset:0; background:var(--encre); transform:translateX(-101%); transition:transform .45s var(--ease); z-index:1; }
+  .btn:hover::before{ transform:translateX(0); }
+  .btn:hover{ color:var(--nacre); }
+  .nav-burger{ display:none; flex-direction:column; gap:5px; z-index:1000; }
+  .nav-burger span{ width:22px; height:1px; background:var(--encre); display:block; transition:transform .3s, opacity .3s; }
+
+  /* ============ FRAME (photo) ============ */
+  .frame{ position:relative; overflow:hidden; border-radius:14px; background:var(--nacre-2); isolation:isolate; }
+  .frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; transition:transform 1.2s var(--ease); filter:grayscale(1) contrast(1.06) brightness(1.03); }
+  .frame:hover img{ transform:scale(1.06); }
+  .frame .tag{ position:absolute; top:14px; left:14px; z-index:2; font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--pur); background:rgba(36,34,25,.5); backdrop-filter:blur(6px); padding:6px 10px; border-radius:999px; }
+  .frame .corner{ position:absolute; width:14px; height:14px; z-index:2; opacity:.9; }
+  .frame .corner.tl{ top:10px; left:10px; border-top:1px solid rgba(255,255,255,.85); border-left:1px solid rgba(255,255,255,.85); }
+  .frame .corner.br{ bottom:10px; right:10px; border-bottom:1px solid rgba(255,255,255,.85); border-right:1px solid rgba(255,255,255,.85); }
+  .frame[data-clickable]{ cursor:pointer; }
+
+  /* ============ SECTION GENERIC ============ */
+  section{ position:relative; }
+  .pad{ padding:clamp(80px,10vw,140px) 0; }
+  .eyebrow-sm{ font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--corail); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow-sm .line{ width:24px; height:1px; background:var(--corail); }
+  .reveal{ opacity:0; transform:translateY(36px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ============ HERO ============ */
+  #hero{ background:linear-gradient(180deg,var(--nacre),var(--nacre-2)); padding-top:150px; }
+  .hero-head{ text-align:center; margin-bottom:44px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--corail); display:inline-flex; align-items:center; gap:14px; margin-bottom:22px; opacity:0; animation:fadeUp 1s var(--ease) forwards .3s; }
+  .eyebrow .line{ width:34px; height:1px; background:var(--corail); }
+  h1.hero-title{ font-family:var(--serif); font-weight:400; line-height:0.94; font-size:clamp(48px, 9vw, 132px); letter-spacing:-.01em; }
+  h1.hero-title .row{ overflow:hidden; }
+  h1.hero-title span{ display:inline-block; opacity:0; transform:translateY(110%); animation:fadeUp 1.1s var(--ease) forwards; }
+  h1.hero-title .row:nth-child(1) span{ animation-delay:.45s; }
+  h1.hero-title .row:nth-child(2) span{ animation-delay:.6s; font-style:italic; background:linear-gradient(90deg,var(--encre), var(--brume) 60%, var(--or)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  @keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
+  .hero-meta{ display:flex; flex-wrap:wrap; justify-content:center; gap:36px; margin-top:32px; opacity:0; animation:fadeUp 1s var(--ease) forwards .8s; }
+  .hero-meta div{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--brume); text-align:left; }
+  .hero-meta strong{ display:block; color:var(--encre); font-size:14px; font-weight:500; margin-top:4px; font-family:var(--sans); }
+
+  .hero-media{ position:relative; margin:0 var(--edge); border-radius:22px; overflow:hidden; height:min(72vh,640px); box-shadow:0 40px 80px -20px rgba(36,34,25,.22); opacity:0; animation:fadeUp 1.1s var(--ease) forwards 1s; }
+  #wave-canvas{ position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .hero-media .hero-photo{ position:absolute; inset:0; z-index:1; }
+  .hero-media .hero-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1) brightness(0.9); mix-blend-mode:luminosity; opacity:.85; }
+  .hero-media .veil{ position:absolute; inset:0; z-index:2; background:linear-gradient(0deg, rgba(36,34,25,.6) 0%, rgba(36,34,25,.05) 45%, rgba(36,34,25,.25) 100%); pointer-events:none; }
+  .hero-media .tag{ position:absolute; z-index:3; top:22px; left:22px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--pur); background:rgba(36,34,25,.45); backdrop-filter:blur(6px); padding:8px 14px; border-radius:999px; }
+  .hero-media .cap{ position:absolute; z-index:3; bottom:22px; left:22px; right:22px; display:flex; justify-content:space-between; align-items:flex-end; font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:rgba(255,255,255,.9); cursor:pointer; }
+  .hero-media .cap span:last-child{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* ============ MARQUEE PHOTOS ============ */
+  .filmstrip{ padding:26px 0; background:var(--pur); border-top:1px solid var(--ligne); border-bottom:1px solid var(--ligne); overflow:hidden; }
+  .filmstrip-track{ display:inline-flex; gap:14px; animation:scrollLeft 40s linear infinite; }
+  .filmstrip:hover .filmstrip-track{ animation-play-state:paused; }
+  .filmstrip .frame{ width:190px; height:130px; flex:0 0 auto; border-radius:10px; }
+  @keyframes scrollLeft{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ============ TEXT MARQUEE ============ */
+  .marquee{ background:var(--encre); color:var(--nacre); overflow:hidden; white-space:nowrap; border-top:1px solid var(--encre); border-bottom:1px solid var(--encre); }
+  .marquee-track{ display:inline-flex; animation:scrollLeft 32s linear infinite; }
+  .marquee-track span{ font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; padding:14px 28px; display:inline-flex; align-items:center; gap:28px; font-weight:500; }
+
+  /* ============ CONCEPT ============ */
+  .concept-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .concept-text h2{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.8vw,48px); line-height:1.14; letter-spacing:-.01em; margin-bottom:26px; }
+  .concept-text h2 em{ font-style:italic; color:var(--brume); }
+  .concept-text p{ color:var(--brume); font-size:17px; max-width:48ch; margin-bottom:16px; }
+  .concept-figures{ display:flex; gap:44px; margin-top:34px; }
+  .concept-figures div{ font-family:var(--mono); }
+  .concept-figures strong{ display:block; font-family:var(--serif); font-style:italic; font-size:36px; color:var(--encre); }
+  .concept-figures span{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--brume-2); }
+  .concept-media{ position:relative; }
+  .concept-media .frame{ aspect-ratio:4/5; }
+  .concept-media .frame-small{ position:absolute; width:46%; aspect-ratio:1/1; right:-8%; bottom:-10%; border:5px solid var(--nacre); box-shadow:0 20px 40px rgba(36,34,25,.2); }
+
+  /* ============ PROGRAMME ============ */
+  #programme{ background:var(--pur); }
+  .prog-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:56px; flex-wrap:wrap; }
+  .prog-head h2{ font-family:var(--serif); font-weight:400; font-style:italic; font-size:clamp(30px,4vw,52px); }
+  .prog-head p{ color:var(--brume); max-width:34ch; font-size:15px; }
+  .timeline{ border-top:1px solid var(--ligne); }
+  .t-row{ display:grid; grid-template-columns:64px 90px 1fr auto; align-items:center; gap:22px; padding:22px 0; border-bottom:1px solid var(--ligne); transition:padding-left .4s var(--ease), background .4s var(--ease); cursor:pointer; }
+  .t-row:hover{ padding-left:14px; background:var(--nacre); }
+  .t-row .frame{ width:64px; height:64px; border-radius:10px; }
+  .t-time{ font-family:var(--mono); font-size:13px; color:var(--brume); letter-spacing:.04em; }
+  .t-title{ font-family:var(--serif); font-size:clamp(19px,2.2vw,26px); font-weight:400; }
+  .t-desc{ font-family:var(--sans); font-size:13px; color:var(--brume); margin-top:4px; max-width:46ch; }
+  .t-tag{ font-family:var(--mono); font-size:11px; color:var(--brume); letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--ligne); border-radius:999px; padding:6px 14px; justify-self:end; }
+
+  .float-preview{ position:fixed; top:0; left:0; width:220px; height:150px; border-radius:12px; overflow:hidden; pointer-events:none; z-index:500; opacity:0; transform:translate(-50%,-120%) scale(.92); transition:opacity .3s var(--ease), transform .3s var(--ease); box-shadow:0 24px 50px rgba(36,34,25,.3); }
+  .float-preview.show{ opacity:1; transform:translate(-50%,-120%) scale(1); }
+  .float-preview .frame{ width:100%; height:100%; border-radius:0; }
+
+  /* ============ DRESS CODE ============ */
+  #dresscode{ background:var(--nacre); text-align:center; }
+  .dc-title{ font-family:var(--serif); font-weight:300; letter-spacing:.02em; font-size:clamp(38px,8vw,116px); line-height:1; color:var(--encre); }
+  .dc-title .accent{ font-style:italic; font-weight:500; color:transparent; -webkit-text-stroke:1.5px var(--encre); }
+  .dc-sub{ font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--brume); margin-top:22px; }
+  .looks-row{ display:flex; gap:16px; margin-top:56px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
+  .looks-row::-webkit-scrollbar{ display:none; }
+  .looks-row .frame{ flex:0 0 auto; width:min(180px,32vw); aspect-ratio:3/4; border-radius:12px; }
+
+  /* ============ EDITIONS ============ */
+  .ed-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:48px; flex-wrap:wrap; }
+  .ed-head h2{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.8vw,50px); }
+  .ed-scroll{ display:flex; gap:22px; overflow-x:auto; padding-bottom:20px; scroll-snap-type:x proximity; scrollbar-width:none; }
+  .ed-scroll::-webkit-scrollbar{ display:none; }
+  .ed-card{ flex:0 0 auto; width:min(340px,78vw); scroll-snap-align:start; border-radius:18px; overflow:hidden; background:var(--pur); border:1px solid var(--ligne); transition:transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .ed-card:hover{ transform:translateY(-8px); box-shadow:0 24px 48px rgba(36,34,25,.14); }
+  .ed-card .frame{ height:220px; border-radius:0; }
+  .ed-body{ padding:22px; }
+  .ed-body h3{ font-family:var(--serif); font-style:italic; font-size:22px; font-weight:400; margin-bottom:6px; }
+  .ed-body p{ font-family:var(--mono); font-size:12px; color:var(--brume); letter-spacing:.04em; }
+
+  /* ============ GALERIE ============ */
+  #galerie{ background:var(--pur); }
+  .gal-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:36px; flex-wrap:wrap; }
+  .gal-head h2{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.8vw,50px); }
+  .gal-filters{ display:flex; gap:10px; flex-wrap:wrap; }
+  .gal-filters button{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:9px 16px; border-radius:999px; border:1px solid var(--ligne); color:var(--brume); transition:all .3s var(--ease); }
+  .gal-filters button.active, .gal-filters button:hover{ border-color:var(--encre); color:var(--encre); background:var(--nacre); }
+  .gal-grid{ columns:4 220px; column-gap:16px; }
+  .gal-grid .frame{ break-inside:avoid; margin-bottom:16px; opacity:1; transition:opacity .5s var(--ease), transform .5s var(--ease); }
+  .gal-grid .frame.hidden-item{ display:none; }
+  .gal-grid .frame:nth-child(4n){ aspect-ratio:3/4; }
+  .gal-grid .frame:nth-child(4n+1){ aspect-ratio:1/1; }
+  .gal-grid .frame:nth-child(4n+2){ aspect-ratio:4/5; }
+  .gal-grid .frame:nth-child(4n+3){ aspect-ratio:1/1; }
+
+  /* ============ SPOTLIGHT (grand format) ============ */
+  #spotlight{ background:var(--encre); color:var(--nacre); }
+  #spotlight .eyebrow-sm{ color:var(--or-clair); }
+  #spotlight .eyebrow-sm .line{ background:var(--or-clair); }
+  .sp-head{ text-align:center; max-width:640px; margin:0 auto 48px; }
+  .sp-head h2{ font-family:var(--serif); font-weight:400; font-style:italic; font-size:clamp(30px,4.4vw,54px); margin-bottom:14px; }
+  .sp-head p{ color:var(--brume-2); font-size:15px; }
+  .sp-main{ position:relative; border-radius:20px; overflow:hidden; height:min(64vh,560px); }
+  .sp-main img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1) brightness(0.92); }
+  .sp-main::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%); }
+  .sp-main .cap{ position:absolute; z-index:2; bottom:24px; left:24px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--pur); }
+
+  /* ============ INFOS / COUNTDOWN ============ */
+  #infos{ background:var(--nacre); }
+  .infos-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .infos-text h2{ font-family:var(--serif); font-weight:400; font-style:italic; font-size:clamp(28px,3.8vw,46px); margin-bottom:20px; }
+  .infos-text p{ color:var(--brume); max-width:46ch; margin-bottom:30px; }
+  .infos-list{ display:flex; flex-direction:column; border-top:1px solid var(--ligne); }
+  .infos-list li{ display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--ligne); font-family:var(--mono); font-size:13px; color:var(--brume); }
+  .infos-list li b{ font-family:var(--sans); font-weight:500; color:var(--encre); }
+  .countdown-box{ border:1px solid var(--ligne); border-radius:20px; padding:44px 34px; text-align:center; background:var(--pur); box-shadow:0 30px 60px -30px rgba(36,34,25,.22); }
+  .cd-label{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--corail); margin-bottom:26px; }
+  .cd-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .cd-num{ font-family:var(--serif); font-size:clamp(32px,5vw,50px); font-weight:400; line-height:1; color:var(--encre); }
+  .cd-unit{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--brume-2); margin-top:8px; }
+  .cd-note{ font-family:var(--mono); font-size:11px; color:var(--brume-2); margin-top:26px; }
+
+  /* ============ PASSES ============ */
+  .pass-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:56px; }
+  .pass-card{ border:1px solid var(--ligne); border-radius:20px; padding:38px 30px; background:var(--pur); display:flex; flex-direction:column; gap:22px; transition:border-color .4s, transform .5s var(--ease); }
+  .pass-card:hover{ transform:translateY(-6px); border-color:var(--encre); }
+  .pass-card.featured{ background:var(--encre); color:var(--nacre); }
+  .pass-name{ font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--corail); }
+  .pass-card.featured .pass-name{ color:var(--or-clair); }
+  .pass-price{ font-family:var(--serif); font-size:40px; font-style:italic; }
+  .pass-price small{ font-family:var(--mono); font-size:12px; font-style:normal; opacity:.6; margin-left:6px; }
+  .pass-feats{ display:flex; flex-direction:column; gap:10px; font-size:14px; color:var(--brume); flex:1; }
+  .pass-card.featured .pass-feats{ color:var(--brume-2); }
+  .pass-feats li{ list-style:none; padding-left:18px; position:relative; }
+  .pass-feats li::before{ content:"—"; position:absolute; left:0; color:var(--brume); }
+  .pass-cta{ text-align:center; padding:14px; border-radius:999px; border:1px solid var(--encre); font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; transition:background .35s, color .35s; }
+  .pass-card.featured .pass-cta{ border-color:var(--or-clair); }
+  .pass-cta:hover{ background:var(--encre); color:var(--nacre); }
+  .pass-card.featured .pass-cta:hover{ background:var(--or-clair); color:var(--encre); }
+
+  /* ============ FAQ ============ */
+  .faq-list{ max-width:820px; margin-top:40px; border-top:1px solid var(--ligne); }
+  .faq-item{ border-bottom:1px solid var(--ligne); }
+  .faq-q{ width:100%; text-align:left; padding:26px 4px; display:flex; justify-content:space-between; align-items:center; gap:20px; font-family:var(--serif); font-size:clamp(17px,2vw,20px); color:var(--encre); }
+  .faq-q .plus{ font-family:var(--mono); font-size:18px; color:var(--brume); transition:transform .4s var(--ease); flex-shrink:0; }
+  .faq-item.open .plus{ transform:rotate(135deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .5s var(--ease); }
+  .faq-a p{ padding:0 4px 26px; color:var(--brume); font-size:15px; max-width:60ch; }
+
+  /* ============ CTA BAND ============ */
+  #cta-band{ position:relative; overflow:hidden; text-align:center; padding:clamp(90px,11vw,150px) var(--edge); }
+  #cta-band .bg{ position:absolute; inset:0; z-index:0; }
+  #cta-band .bg img{ width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1) brightness(.7); }
+  #cta-band .wash{ position:absolute; inset:0; z-index:1; background:linear-gradient(160deg, rgba(36,34,25,.72), rgba(36,34,25,.55)); }
+  #cta-band h2{ position:relative; z-index:2; font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(36px,6.5vw,84px); line-height:1.02; color:var(--pur); }
+  #cta-band .btn-cta{ position:relative; z-index:2; margin-top:36px; display:inline-block; background:var(--pur); color:var(--encre); padding:18px 40px; border-radius:999px; font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; transition:transform .35s var(--ease), background .35s; }
+  #cta-band .btn-cta:hover{ transform:scale(1.04); background:var(--nacre-2); }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--encre); color:var(--brume-2); padding:70px var(--edge) 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:60px; border-bottom:1px solid var(--ligne-sombre); }
+  .foot-brand{ font-family:var(--serif); font-style:italic; font-size:30px; color:var(--nacre); }
+  .foot-brand + p{ margin-top:14px; font-size:13px; max-width:32ch; }
+  .foot-col h4{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--nacre); margin-bottom:16px; }
+  .foot-col a{ display:block; font-size:14px; padding:6px 0; transition:color .3s; }
+  .foot-col a:hover{ color:var(--or-clair); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-family:var(--mono); font-size:11px; flex-wrap:wrap; gap:10px; }
+
+  /* ============ LIGHTBOX ============ */
+  #lightbox{ position:fixed; inset:0; background:rgba(20,19,15,.95); z-index:9500; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s var(--ease); }
+  #lightbox.open{ opacity:1; visibility:visible; }
+  .lb-inner{ position:relative; width:min(920px,88vw); aspect-ratio:16/10; border-radius:16px; overflow:hidden; transform:scale(.94); transition:transform .4s var(--ease); }
+  #lightbox.open .lb-inner{ transform:scale(1); }
+  .lb-inner .frame{ width:100%; height:100%; border-radius:0; }
+  .lb-close, .lb-prev, .lb-next{ position:fixed; color:var(--pur); font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; z-index:9600; display:flex; align-items:center; justify-content:center; }
+  .lb-close{ top:30px; right:var(--edge); width:42px; height:42px; border:1px solid rgba(255,255,255,.3); border-radius:50%; }
+  .lb-prev, .lb-next{ top:50%; transform:translateY(-50%); width:48px; height:48px; border:1px solid rgba(255,255,255,.3); border-radius:50%; font-size:16px; }
+  .lb-prev{ left:var(--edge); }
+  .lb-next{ right:var(--edge); }
+  .lb-caption{ position:fixed; bottom:30px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--brume-2); z-index:9600; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-burger{ display:flex; }
+    .concept-grid, .infos-grid{ grid-template-columns:1fr; gap:40px; }
+    .concept-media{ order:-1; }
+    .pass-grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr 1fr; gap:32px; }
+    .t-row{ grid-template-columns:44px 1fr; gap:12px; }
+    .t-time, .t-tag{ display:none; }
+    .gal-grid{ columns:2 160px; }
+    .lb-prev, .lb-next{ width:40px; height:40px; }
+  }
+  @media (max-width:560px){
+    .foot-grid{ grid-template-columns:1fr; }
+    .hero-meta{ gap:20px; }
+    .gal-grid{ columns:2 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"><span id="cursorLabel"></span></div>
+
+<div id="preloader">
+  <div class="pre-word"><span>La Vague</span> <span style="font-style:italic;">Blanche</span></div>
+  <div class="pre-bar"></div>
+</div>
+
+<header id="siteHeader">
+  <a href="#hero" class="logo"><span class="dot"></span>Vague&nbsp;Blanche</a>
+  <nav class="main-nav">
+    <ul class="nav-links">
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#editions">Éditions</a></li>
+      <li><a href="#passes">Pass</a></li>
+    </ul>
+    <a href="#passes" class="btn"><span>Réserver</span></a>
+    <button class="nav-burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div id="mobileMenu" style="position:fixed;inset:0;background:var(--encre);z-index:800;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 var(--edge);transform:translateY(-100%);transition:transform .5s var(--ease);">
+  <a href="#concept" style="font-family:var(--serif);font-size:32px;color:var(--nacre);font-style:italic;">Concept</a>
+  <a href="#programme" style="font-family:var(--serif);font-size:32px;color:var(--nacre);font-style:italic;">Programme</a>
+  <a href="#galerie" style="font-family:var(--serif);font-size:32px;color:var(--nacre);font-style:italic;">Galerie</a>
+  <a href="#editions" style="font-family:var(--serif);font-size:32px;color:var(--nacre);font-style:italic;">Éditions</a>
+  <a href="#passes" style="font-family:var(--serif);font-size:32px;color:var(--nacre);font-style:italic;">Pass</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="container hero-head">
+    <div class="eyebrow"><span class="line"></span>Tori · Rosa Garden · Bénin<span class="line"></span></div>
+    <h1 class="hero-title">
+      <div class="row"><span>La Vague</span></div>
+      <div class="row"><span>Blanche</span></div>
+    </h1>
+    <div class="hero-meta">
+      <div>Édition<strong id="editionNum">09</strong></div>
+      <div>Tenue<strong>Blanc sur blanc</strong></div>
+      <div>Lieu<strong>Rosa Garden, Tori</strong></div>
+      <div>Ambiance<strong>Vie · Amour · Unité</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-media" id="heroMedia" data-lb data-lb-caption="Édition 08 — Golden hour">
+    <canvas id="wave-canvas"></canvas>
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1614267468123-e35653e4a632?auto=format&fit=crop&w=1800&q=80" alt="Foule en blanc à la Vague Blanche" loading="eager"></div>
+    <div class="veil"></div>
+    <div class="tag">Édition 08 — Love</div>
+    <div class="cap"><span>Rosa Garden, Tori</span><span>Voir la galerie</span></div>
+  </div>
+</section>
+
+<div class="filmstrip">
+  <div class="filmstrip-track" id="filmstripTrack"></div>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>✦ Blanc sur blanc</span><span>✦ Célébrer la vie</span><span>✦ Célébrer l'amour</span><span>✦ Une seule vague</span><span>✦ Tori, Bénin</span>
+    <span>✦ Blanc sur blanc</span><span>✦ Célébrer la vie</span><span>✦ Célébrer l'amour</span><span>✦ Une seule vague</span><span>✦ Tori, Bénin</span>
+  </div>
+</div>
+
+<!-- ============ CONCEPT ============ -->
+<section id="concept" class="pad">
+  <div class="container concept-grid">
+    <div class="concept-text reveal">
+      <div class="eyebrow-sm"><span class="line"></span>Le concept</div>
+      <h2>Une vague ne se regarde pas.<br>Elle <em>se traverse</em>, ensemble.</h2>
+      <p>La Vague Blanche est née d'une idée simple : rassembler, le temps d'un après-midi, une foule vêtue d'une seule couleur pour ne plus faire qu'un seul mouvement. Pas de statut, pas de distance — seulement du blanc, de la musique et une même énergie qui se propage de personne en personne.</p>
+      <p>Depuis sa première édition à Tori, l'événement s'est imposé comme un rendez-vous incontournable pour celles et ceux qui veulent célébrer la vie, l'amour et l'unité, dans un cadre à la fois festif, élégant et habité par quelque chose de plus grand.</p>
+      <div class="concept-figures">
+        <div><strong class="counter" data-target="9">0</strong><span>Éditions</span></div>
+        <div><strong class="counter" data-target="30" data-suffix="K+">0</strong><span>Vagues rassemblées</span></div>
+        <div><strong>1</strong><span>Seule couleur</span></div>
+      </div>
+    </div>
+    <div class="concept-media reveal">
+      <div class="frame" data-lb data-lb-caption="Le tissu qui unit la foule">
+        <img src="https://images.unsplash.com/photo-1779401814517-b9f495decead?auto=format&fit=crop&w=1400&q=80" alt="Deux femmes en blanc, tissu léger" loading="lazy">
+        <div class="corner tl"></div><div class="corner br"></div>
+      </div>
+      <div class="frame frame-small" data-lb data-lb-caption="Lumière du soir">
+        <img src="https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?auto=format&fit=crop&w=800&q=80" alt="Lumière dorée, ambiance golden hour" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMME ============ -->
+<section id="programme" class="pad">
+  <div class="container">
+    <div class="prog-head reveal">
+      <div>
+        <div class="eyebrow-sm"><span class="line"></span>Le programme</div>
+        <h2>Le déroulé de la journée</h2>
+      </div>
+      <p>Un après-midi pensé comme une montée en énergie continue — survolez chaque étape pour l'aperçu.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="t-row reveal" data-img="https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?auto=format&fit=crop&w=900&q=80">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?auto=format&fit=crop&w=300&q=80" alt="Accueil des invités" loading="lazy"></div>
+        <div class="t-time">11h00</div>
+        <div><div class="t-title">Accueil &amp; installation</div><div class="t-desc">Ouverture des portes, welcome drink et premiers instants en blanc sur la pelouse du Rosa Garden.</div></div>
+        <div class="t-tag">Arrivée</div>
+      </div>
+      <div class="t-row reveal" data-img="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=900&q=80">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=300&q=80" alt="Brunch et barbecue" loading="lazy"></div>
+        <div class="t-time">12h30</div>
+        <div><div class="t-title">Brunch &amp; barbecue</div><div class="t-desc">Un déjeuner convivial partagé en musique, pensé pour créer les premières rencontres.</div></div>
+        <div class="t-tag">Partage</div>
+      </div>
+      <div class="t-row reveal" data-img="https://images.unsplash.com/photo-1659273145168-5ba121f2b5bf?auto=format&fit=crop&w=900&q=80">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1659273145168-5ba121f2b5bf?auto=format&fit=crop&w=300&q=80" alt="DJ set et dancefloor" loading="lazy"></div>
+        <div class="t-time">14h00</div>
+        <div><div class="t-title">DJ set &amp; dancefloor</div><div class="t-desc">La vague prend forme : la piste s'anime, portée par une sélection musicale afro / urban.</div></div>
+        <div class="t-tag">Musique</div>
+      </div>
+      <div class="t-row reveal" data-img="https://images.unsplash.com/photo-1651107466227-1a7100432973?auto=format&fit=crop&w=900&q=80">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1651107466227-1a7100432973?auto=format&fit=crop&w=300&q=80" alt="Jeux et photobooth" loading="lazy"></div>
+        <div class="t-time">15h30</div>
+        <div><div class="t-title">Jeux &amp; photobooth</div><div class="t-desc">Animations, jeux de groupe et séance photo pour capturer chaque sourire de la journée.</div></div>
+        <div class="t-tag">Moment</div>
+      </div>
+      <div class="t-row reveal" data-img="https://images.unsplash.com/photo-1464047736614-af63643285bf?auto=format&fit=crop&w=900&q=80">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1464047736614-af63643285bf?auto=format&fit=crop&w=300&q=80" alt="Golden hour et clôture" loading="lazy"></div>
+        <div class="t-time">18h00</div>
+        <div><div class="t-title">Golden hour &amp; clôture</div><div class="t-desc">Le point culminant : toute la foule réunie pour un dernier moment, entre lumière du couchant et musique.</div></div>
+        <div class="t-tag">Clôture</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="float-preview" id="floatPreview"><div class="frame"><img id="floatPreviewImg" src="" alt=""></div></div>
+
+<!-- ============ DRESS CODE ============ -->
+<section id="dresscode" class="pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="dc-title">Blanc.<br>Sur.<br><span class="accent">Blanc.</span></div>
+      <div class="dc-sub">Le seul impératif de la journée</div>
+    </div>
+    <div class="looks-row reveal">
+      <div class="frame" data-lb data-lb-caption="Look 01"><img src="https://images.unsplash.com/photo-1589421425345-5bdf72b361b2?auto=format&fit=crop&w=600&q=80" alt="Robe blanche élégante" loading="lazy"></div>
+      <div class="frame" data-lb data-lb-caption="Look 02"><img src="https://images.unsplash.com/photo-1669437959848-911956487cea?auto=format&fit=crop&w=600&q=80" alt="Tenue blanche" loading="lazy"></div>
+      <div class="frame" data-lb data-lb-caption="Look 03"><img src="https://images.unsplash.com/photo-1544223076-f4c30c924147?auto=format&fit=crop&w=600&q=80" alt="Ambiance en blanc" loading="lazy"></div>
+      <div class="frame" data-lb data-lb-caption="Look 04"><img src="https://images.unsplash.com/photo-1519671845924-1fd18db430b8?auto=format&fit=crop&w=600&q=80" alt="Groupe en blanc" loading="lazy"></div>
+      <div class="frame" data-lb data-lb-caption="Look 05"><img src="https://images.unsplash.com/photo-1707421721958-6149d18db4c2?auto=format&fit=crop&w=600&q=80" alt="Dancefloor en blanc" loading="lazy"></div>
+      <div class="frame" data-lb data-lb-caption="Look 06"><img src="https://images.unsplash.com/photo-1734212546937-949b5cdbd6e4?auto=format&fit=crop&w=600&q=80" alt="Foule en blanc" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITIONS ============ -->
+<section id="editions" class="pad">
+  <div class="container">
+    <div class="ed-head reveal">
+      <div>
+        <div class="eyebrow-sm"><span class="line"></span>Les archives</div>
+        <h2>Les éditions précédentes</h2>
+      </div>
+      <p style="color:var(--brume); max-width:34ch; font-size:15px;">Chaque édition porte un thème et une émotion qui lui sont propres.</p>
+    </div>
+    <div class="ed-scroll reveal">
+      <div class="ed-card">
+        <div class="frame" data-lb data-lb-caption="Édition 01 — Lancement"><img src="https://images.unsplash.com/photo-1606104255713-cd96d1f41c28?auto=format&fit=crop&w=900&q=80" alt="Édition 01 — Lancement" loading="lazy"><div class="tag">Fév. 2024</div></div>
+        <div class="ed-body"><h3>Édition 01 · Lancement</h3><p>LA PREMIÈRE VAGUE · ROSA GARDEN</p></div>
+      </div>
+      <div class="ed-card">
+        <div class="frame" data-lb data-lb-caption="Édition 04 — Envergure"><img src="https://images.unsplash.com/photo-1645730826845-cd2ddec9984f?auto=format&fit=crop&w=900&q=80" alt="Édition 04 — Envergure" loading="lazy"><div class="tag">Août 2024</div></div>
+        <div class="ed-body"><h3>Édition 04 · Envergure</h3><p>LA VAGUE QUI SUBMERGE · ROSA GARDEN</p></div>
+      </div>
+      <div class="ed-card">
+        <div class="frame" data-lb data-lb-caption="Édition 08 — Love"><img src="https://images.unsplash.com/photo-1707421721958-6149d18db4c2?auto=format&fit=crop&w=900&q=80" alt="Édition 08 — Love" loading="lazy"><div class="tag">Fév. 2026</div></div>
+        <div class="ed-body"><h3>Édition 08 · Love</h3><p>CÉLÉBRATION DE L'AMOUR · ROSA GARDEN</p></div>
+      </div>
+      <div class="ed-card">
+        <div class="frame" data-lb data-lb-caption="Édition 09 — À venir"><img src="https://images.unsplash.com/photo-1562409733-b21abfd782a1?auto=format&fit=crop&w=900&q=80" alt="Édition 09 — À venir" loading="lazy"><div class="tag">À venir</div></div>
+        <div class="ed-body"><h3>Édition 09 · ?</h3><p>LE THÈME SERA RÉVÉLÉ BIENTÔT</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section id="galerie" class="pad">
+  <div class="container">
+    <div class="gal-head reveal">
+      <div>
+        <div class="eyebrow-sm"><span class="line"></span>En images</div>
+        <h2>La galerie</h2>
+      </div>
+      <div class="gal-filters" id="galFilters">
+        <button class="active" data-filter="all">Tout</button>
+        <button data-filter="ed08">Édition 08</button>
+        <button data-filter="ed04">Édition 04</button>
+        <button data-filter="ed01">Édition 01</button>
+      </div>
+    </div>
+    <div class="gal-grid reveal" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SPOTLIGHT ============ -->
+<section id="spotlight" class="pad">
+  <div class="container">
+    <div class="sp-head reveal">
+      <div class="eyebrow-sm" style="justify-content:center;"><span class="line"></span>En un regard</div>
+      <h2>Édition 08 — Love</h2>
+      <p>Accueil, brunch, dancefloor et golden hour : les temps forts de la dernière vague, en images.</p>
+    </div>
+    <div class="sp-main reveal" data-lb data-lb-caption="Édition 08 — Love">
+      <img src="https://images.unsplash.com/photo-1527359443443-84a48aec73d2?auto=format&fit=crop&w=1800&q=80" alt="Ambiance de l'édition 08" loading="lazy">
+      <div class="cap">Rosa Garden · Édition 08 · Février 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFOS / COUNTDOWN ============ -->
+<section id="infos" class="pad">
+  <div class="container infos-grid">
+    <div class="infos-text reveal">
+      <div class="eyebrow-sm"><span class="line"></span>Infos pratiques</div>
+      <h2>Tout ce qu'il faut savoir avant de plonger</h2>
+      <p>La prochaine édition approche. Réservez votre pass à l'avance : les précédentes éditions se sont jouées à guichets fermés.</p>
+      <ul class="infos-list">
+        <li><b>Lieu</b><span>Rosa Garden, Tori, Bénin</span></li>
+        <li><b>Accès</b><span>Parking sur place</span></li>
+        <li><b>Âge</b><span>Accessible à partir de 16 ans</span></li>
+        <li><b>Contact</b><span>+229 XX XX XX XX</span></li>
+      </ul>
+    </div>
+    <div class="countdown-box reveal">
+      <div class="cd-label">Prochaine édition — date indicative</div>
+      <div class="cd-grid">
+        <div><div class="cd-num" id="cd-days">00</div><div class="cd-unit">Jours</div></div>
+        <div><div class="cd-num" id="cd-hours">00</div><div class="cd-unit">Heures</div></div>
+        <div><div class="cd-num" id="cd-min">00</div><div class="cd-unit">Min</div></div>
+        <div><div class="cd-num" id="cd-sec">00</div><div class="cd-unit">Sec</div></div>
+      </div>
+      <div class="cd-note">Date exacte communiquée sur nos réseaux — mettez à jour EVENT_DATE dans le code.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASSES ============ -->
+<section id="passes" class="pad">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow-sm"><span class="line"></span>Réserver</div>
+      <h2 style="font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.8vw,50px);">Choisissez votre pass</h2>
+    </div>
+    <div class="pass-grid">
+      <div class="pass-card reveal">
+        <div class="pass-name">Standard</div>
+        <div class="pass-price">5.000<small>FCFA</small></div>
+        <ul class="pass-feats">
+          <li>Accès complet à la journée</li>
+          <li>Brunch &amp; barbecue inclus</li>
+          <li>Accès dancefloor &amp; animations</li>
+        </ul>
+        <a href="#" class="pass-cta">Réserver</a>
+      </div>
+      <div class="pass-card featured reveal">
+        <div class="pass-name">VIP</div>
+        <div class="pass-price">Sur demande</div>
+        <ul class="pass-feats">
+          <li>Accès prioritaire &amp; espace dédié</li>
+          <li>Service boissons premium</li>
+          <li>Photobooth privatisé</li>
+        </ul>
+        <a href="#" class="pass-cta">Nous contacter</a>
+      </div>
+      <div class="pass-card reveal">
+        <div class="pass-name">Table Prestige</div>
+        <div class="pass-price">Sur demande</div>
+        <ul class="pass-feats">
+          <li>Table réservée pour votre groupe</li>
+          <li>Service dédié toute la journée</li>
+          <li>Accueil personnalisé</li>
+        </ul>
+        <a href="#" class="pass-cta">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="pad">
+  <div class="container">
+    <div class="eyebrow-sm reveal"><span class="line"></span>Questions fréquentes</div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Le blanc doit-il être total, des pieds à la tête ?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Oui, l'idée est une tenue entièrement blanche — vêtements et chaussures. Les nuances ivoire, crème et grises sont tolérées.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Où se procurer les pass ?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Les pass sont disponibles en ligne via notre billetterie partenaire et auprès de nos points de vente relais — les liens seront communiqués avant chaque édition.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>L'événement a-t-il lieu en cas de pluie ?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Le site dispose d'espaces couverts. Sauf intempérie majeure, la Vague Blanche a lieu quel que soit le temps.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>Peut-on venir en groupe sans réservation de table ?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Bien sûr — le pass Standard permet de venir à plusieurs et de profiter librement de l'espace commun.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section id="cta-band">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1614267468123-e35653e4a632?auto=format&fit=crop&w=1800&q=80" alt="Foule Vague Blanche" loading="lazy"></div>
+  <div class="wash"></div>
+  <h2>Rejoignez<br>la vague.</h2>
+  <a href="#passes" class="btn-cta">Réserver mon pass</a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Vague Blanche</div>
+        <p>Un rassemblement à Tori, Bénin, qui célèbre la vie, l'amour et l'unité — une seule couleur, une seule vague.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explorer</h4>
+        <a href="#concept">Concept</a>
+        <a href="#programme">Programme</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#passes">Pass</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="#">+229 XX XX XX XX</a>
+        <a href="#">contact@vagueblanche.bj</a>
+        <a href="#">Rosa Garden, Tori</a>
+      </div>
+      <div class="foot-col">
+        <h4>Suivre</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> La Vague Blanche — Tori, Bénin</span>
+      <span>Photographies : Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-prev" id="lbPrev">←</button>
+  <div class="lb-inner"><div class="frame" id="lbFrame"><img id="lbImg" src="" alt=""></div></div>
+  <button class="lb-next" id="lbNext">→</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<script>
+/* ====================================================================
+   CONFIGURATION
+==================================================================== */
+const CONFIG = { EVENT_DATE: "2027-02-14T11:00:00", EDITION_NUMBER: "09" };
+document.getElementById('editionNum').textContent = CONFIG.EDITION_NUMBER;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Banque de photos Unsplash réutilisées pour la bande défilante et la galerie */
+const PHOTO_IDS = [
+  "photo-1614267468123-e35653e4a632","photo-1779401814517-b9f495decead","photo-1523301343968-6a6ebf63c672",
+  "photo-1530062845289-9109b2c9c868","photo-1659273145168-5ba121f2b5bf","photo-1651107466227-1a7100432973",
+  "photo-1589421425345-5bdf72b361b2","photo-1669437959848-911956487cea","photo-1544223076-f4c30c924147",
+  "photo-1519671845924-1fd18db430b8","photo-1707421721958-6149d18db4c2","photo-1734212546937-949b5cdbd6e4"
+];
+function unsplashUrl(id, w){ return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`; }
+
+/* ====================================================================
+   PRELOADER
+==================================================================== */
+window.addEventListener('load', () => { setTimeout(() => document.getElementById('preloader').classList.add('hide'), 1600); });
+
+/* ====================================================================
+   CUSTOM CURSOR
+==================================================================== */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+const cursorLabel = document.getElementById('cursorLabel');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+function ringLoop(){ rx += (mx-rx)*0.16; ry += (my-ry)*0.16; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(ringLoop); }
+ringLoop();
+function bindCursor(el, label){
+  el.addEventListener('mouseenter', () => { dot.classList.add('grow'); ring.classList.add('grow'); cursorLabel.textContent = label || ''; });
+  el.addEventListener('mouseleave', () => { dot.classList.remove('grow'); ring.classList.remove('grow'); cursorLabel.textContent=''; });
+}
+document.querySelectorAll('a, button').forEach(el => bindCursor(el));
+
+/* ====================================================================
+   HEADER + MOBILE MENU
+==================================================================== */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+burger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.style.transform = menuOpen ? 'translateY(0)' : 'translateY(-100%)';
+  burger.querySelectorAll('span')[0].style.transform = menuOpen ? 'translateY(6px) rotate(45deg)' : 'none';
+  burger.querySelectorAll('span')[1].style.opacity = menuOpen ? '0' : '1';
+  burger.querySelectorAll('span')[2].style.transform = menuOpen ? 'translateY(-6px) rotate(-45deg)' : 'none';
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menuOpen=false; mobileMenu.style.transform='translateY(-100%)'; }));
+
+/* ====================================================================
+   SCROLL REVEAL
+==================================================================== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ====================================================================
+   COUNTER ANIMATION
+==================================================================== */
+const counters = document.querySelectorAll('.counter');
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      let cur = 0;
+      const step = Math.max(1, Math.round(target/40));
+      const t = setInterval(() => {
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(t); }
+        el.textContent = cur + suffix;
+      }, 30);
+      cio.unobserve(el);
+    }
+  });
+}, { threshold: 0.6 });
+counters.forEach(c => cio.observe(c));
+
+/* ====================================================================
+   COUNTDOWN
+==================================================================== */
+function updateCountdown(){
+  const target = new Date(CONFIG.EVENT_DATE).getTime();
+  let diff = Math.max(0, target - Date.now());
+  document.getElementById('cd-days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-min').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-sec').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown, 1000);
+
+/* ====================================================================
+   FAQ ACCORDION
+==================================================================== */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q'); const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null; });
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight+'px'; }
+  });
+});
+
+/* ====================================================================
+   HERO CANVAS — vague générative monochrome
+==================================================================== */
+(function(){
+  const canvas = document.getElementById('wave-canvas');
+  const ctx = canvas.getContext('2d');
+  const holder = document.querySelector('.hero-media');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,DPR,mouseX=0.5,mouseY=0.5;
+  function resize(){ DPR=Math.min(window.devicePixelRatio||1,2); W=holder.offsetWidth; H=holder.offsetHeight; canvas.width=W*DPR; canvas.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+  resize(); window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', e => { mouseX=e.clientX/window.innerWidth; mouseY=e.clientY/window.innerHeight; });
+  const layers = [
+    { amp:40, len:320, speed:0.5, y:0.58, op:0.5,  color:'255,255,255' },
+    { amp:56, len:400, speed:0.32, y:0.68, op:0.28,  color:'201,198,188' },
+    { amp:34, len:250, speed:0.7, y:0.5,  op:0.22,  color:'255,255,255' },
+    { amp:66, len:500, speed:0.2, y:0.78, op:0.2, color:'110,107,98' },
+  ];
+  function drawWave(layer,t){
+    ctx.beginPath();
+    const baseY = H*layer.y + (mouseY-0.5)*20;
+    const step=6;
+    for(let x=-step;x<=W+step;x+=step){
+      const px = x + (mouseX-0.5)*24;
+      const y = baseY + Math.sin(px/layer.len + t*layer.speed)*layer.amp + Math.sin(px/(layer.len*0.4) - t*layer.speed*1.6)*(layer.amp*0.18);
+      if(x===-step) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W+step,H+step); ctx.lineTo(-step,H+step); ctx.closePath();
+    const grad = ctx.createLinearGradient(0, baseY-layer.amp, 0, H);
+    grad.addColorStop(0, `rgba(${layer.color}, ${layer.op})`);
+    grad.addColorStop(1, `rgba(${layer.color}, 0)`);
+    ctx.fillStyle = grad; ctx.fill();
+  }
+  function frame(ts){
+    const t = ts/1000;
+    const bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#242219'); bg.addColorStop(0.6,'#302D24'); bg.addColorStop(1,'#3A362B');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    layers.forEach(l => drawWave(l,t));
+    if(!prefersReduced) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ====================================================================
+   FILMSTRIP — bande de miniatures défilante
+==================================================================== */
+(function(){
+  const track = document.getElementById('filmstripTrack');
+  let html = '';
+  for(let r=0; r<2; r++){
+    PHOTO_IDS.forEach((id, i) => {
+      html += `<div class="frame" data-lb data-lb-caption="Moment ${String(i+1).padStart(2,'0')}"><img src="${unsplashUrl(id,400)}" alt="Moment Vague Blanche" loading="lazy"></div>`;
+    });
+  }
+  track.innerHTML = html;
+})();
+
+/* ====================================================================
+   GALERIE — grille + filtres
+==================================================================== */
+(function(){
+  const grid = document.getElementById('galGrid');
+  const cats = ['ed08','ed08','ed04','ed01','ed08','ed04','ed01','ed08','ed04','ed08','ed01','ed08'];
+  let html = '';
+  PHOTO_IDS.forEach((id, i) => {
+    html += `<div class="frame" data-cat="${cats[i]}" data-lb data-lb-caption="Photo ${String(i+1).padStart(2,'0')}"><img src="${unsplashUrl(id,700)}" alt="Photo de la Vague Blanche" loading="lazy"></div>`;
+  });
+  grid.innerHTML = html;
+
+  document.getElementById('galFilters').addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); if(!btn) return;
+    document.querySelectorAll('.gal-filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    grid.querySelectorAll('.frame').forEach(fr => {
+      const show = (f==='all' || fr.dataset.cat===f);
+      fr.style.opacity = show ? '1' : '0';
+      fr.classList.toggle('hidden-item', !show);
+    });
+    initLightboxTargets();
+  });
+})();
+
+/* ====================================================================
+   PROGRAMME — aperçu photo flottant qui suit le curseur
+==================================================================== */
+(function(){
+  const preview = document.getElementById('floatPreview');
+  const previewImg = document.getElementById('floatPreviewImg');
+  document.querySelectorAll('#timeline .t-row').forEach(row => {
+    row.addEventListener('mousemove', (e) => {
+      preview.style.left = e.clientX + 'px';
+      preview.style.top = e.clientY + 'px';
+    });
+    row.addEventListener('mouseenter', () => {
+      previewImg.src = row.dataset.img;
+      preview.classList.add('show');
+    });
+    row.addEventListener('mouseleave', () => preview.classList.remove('show'));
+  });
+})();
+
+/* ====================================================================
+   LIGHTBOX
+==================================================================== */
+let lbTargets = [];
+let lbIndex = 0;
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCaption = document.getElementById('lbCaption');
+
+function initLightboxTargets(){
+  lbTargets = Array.from(document.querySelectorAll('[data-lb]')).filter(el => !el.classList.contains('hidden-item'));
+  lbTargets.forEach(el => {
+    el.onclick = null;
+    el.addEventListener('click', () => openLightbox(lbTargets.indexOf(el)));
+  });
+}
+function openLightbox(i){
+  lbIndex = i;
+  const el = lbTargets[lbIndex];
+  const img = el.querySelector('img');
+  lbImg.src = img ? (img.getAttribute('src').replace(/w=\d+/, 'w=1600')) : '';
+  lbCaption.textContent = el.dataset.lbCaption || '';
+  lightbox.classList.add('open');
+}
+function closeLightbox(){ lightbox.classList.remove('open'); }
+function navLightbox(dir){ lbIndex = (lbIndex + dir + lbTargets.length) % lbTargets.length; openLightbox(lbIndex); }
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => navLightbox(-1));
+document.getElementById('lbNext').addEventListener('click', () => navLightbox(1));
+lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+window.addEventListener('keydown', (e) => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowLeft') navLightbox(-1);
+  if(e.key === 'ArrowRight') navLightbox(1);
+});
+
+initLightboxTargets();
+</script>
+</body>
+</html>
